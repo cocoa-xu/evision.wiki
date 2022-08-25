@@ -115,3 +115,13 @@ Welcome to the evision wiki!
    ```
    
    So, in this project, every enum is actually transformed to a function that has zero input arguments.
+
+## How do I add support for other/custom OpenCV modules?
+
+Because of the reason in step 6, when you enable more modules, if that module has a specialised custom header for python
+bindings, the custom headers will be added to `cmake_build_dir/modules/python_bindings_generator/pyopencv_custom_headers.h`.
+
+
+Then it should be manually copied to the `c_src/evision_custom_headers` directory. 
+
+After that, you perhaps need to make corresponding changes in the copied file.
